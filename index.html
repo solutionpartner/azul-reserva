@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZUL RESERVA — A Private Tropical Wellness Retreat</title>
+<meta name="description" content="AZUL RESERVA is a private luxury tropical resort and wellness retreat on a secluded emerald coast. Ocean-view suites, spa & wellness, curated experiences and farm-to-table dining.">
+<style>
+:root{
+  --night:#0B1D32;
+  --night-2:#0E2438;
+  --night-3:#12304a;
+  --gold:#E7C47D;
+  --gold-soft:#f2dca9;
+  --teal:#1d6e77;
+  --teal-2:#0f4a52;
+  --ink:#0B1D32;
+  --body:#a9b7c9;
+  --light:#eef3f8;
+  --line:rgba(231,196,125,.22);
+  --serif:"Times New Roman","Georgia",serif;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);
+  background:linear-gradient(180deg,var(--night),#081522 100%);
+  color:var(--body);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,video{max-width:100%;display:block}
+a{color:var(--gold);text-decoration:none}
+.wrap{width:min(1180px,92%);margin:0 auto;position:relative}
+section{position:relative;padding:96px 0}
+.eyebrow{
+  font-family:var(--serif);letter-spacing:.34em;text-transform:uppercase;
+  font-size:.72rem;color:var(--gold);display:flex;align-items:center;
+  gap:16px;margin-bottom:18px;white-space:nowrap;
+}
+.eyebrow::before{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold))}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--light);letter-spacing:.01em}
+h2{font-size:clamp(1.9rem,4vw,3rem);line-height:1.1;margin-bottom:16px}
+.section-head{max-width:680px;margin:0 auto 56px;text-align:center}
+.section-head .eyebrow{justify-content:center}
+.section-head .eyebrow::before,
+.section-head .eyebrow::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--gold))}
+.lead{font-size:1.06rem;color:var(--body)}
+.gold{color:var(--gold)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:
+    radial-gradient(120% 90% at 50% 10%,rgba(6,20,33,.12) 0%,rgba(8,26,42,.55) 55%,rgba(6,17,28,.9) 100%),
+    linear-gradient(160deg,rgba(13,42,52,.45) 0%,rgba(9,24,40,.55) 50%,rgba(7,17,28,.9) 100%);
+}
+.hero-inner{position:relative;z-index:2;text-align:center;padding:0 22px}
+.crown{margin:0 auto 22px}
+.monogram{font-family:var(--serif);font-size:1.1rem;letter-spacing:.45em;color:var(--gold-soft);text-indent:.45em;margin-bottom:26px}
+.hero h1{
+  font-size:clamp(3rem,9vw,7.5rem);letter-spacing:.02em;line-height:1;
+  background:linear-gradient(120deg,#fdf8ec 0%,var(--gold-soft) 36%,var(--gold) 62%,#b78a54 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px;
+}
+.hero-sub{font-family:var(--serif);font-size:clamp(1.05rem,2.4vw,1.5rem);font-style:italic;color:#e9eff5;letter-spacing:.05em;max-width:640px;margin:0 auto 14px}
+.hero-note{font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(233,239,245,.72);margin-bottom:40px}
+.btn{
+  display:inline-block;padding:17px 44px;border:1px solid var(--gold);color:var(--gold);
+  letter-spacing:.24em;text-transform:uppercase;font-size:.78rem;cursor:pointer;
+  transition:all .35s ease;position:relative;overflow:hidden;background:transparent;
+}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,var(--gold),var(--gold-soft));transform:translateY(102%);transition:transform .4s ease;z-index:-1}
+.btn:hover{color:var(--night)}
+.btn:hover::after{transform:translateY(0)}
+.btn-solid{background:linear-gradient(120deg,var(--gold),var(--gold-soft));color:var(--night);border:1px solid transparent}
+.btn-solid:hover{color:var(--night)}
+.btn-row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.scroll-cue{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  color:rgba(233,239,245,.8);letter-spacing:.28em;text-transform:uppercase;font-size:.66rem;
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+}
+.scroll-cue .line{width:1px;height:56px;background:linear-gradient(180deg,var(--gold),transparent);animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}}
+
+/* ---------- NAV ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;padding:22px 0;
+  transition:background .4s ease,padding .4s ease,box-shadow .4s ease;
+  background:linear-gradient(180deg,rgba(6,15,26,.55),transparent);
+}
+.nav.scrolled{background:rgba(8,20,34,.92);backdrop-filter:blur(8px);padding:14px 0;box-shadow:0 1px 0 var(--line)}
+.nav-flex{display:flex;align-items:center;justify-content:space-between;width:min(1280px,94%);margin:0 auto}
+.brand{font-family:var(--serif);color:var(--light);font-size:1.28rem;letter-spacing:.18em;text-transform:uppercase}
+.brand span{color:var(--gold)}
+.nav-links{display:flex;gap:34px;list-style:none}
+.nav-links a{color:#d7e1ec;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:10px 20px}
+.nav-cta:hover{background:var(--gold);color:var(--night)}
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;color:var(--gold);font-size:1.6rem;line-height:1}
+@media(max-width:880px){
+  .nav-toggle{display:block}
+  .nav-links{position:fixed;inset:0;background:rgba(7,18,31,.98);flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .45s ease}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{font-size:1.05rem}
+  .nav-cta{position:fixed;bottom:34px;left:50%;transform:translateX(-50%)}
+}
+
+/* ---------- INTRO ---------- */
+.intro{text-align:center}
+.intro .det{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:64px;text-align:left;
+}
+@media(max-width:680px){.intro .det{grid-template-columns:1fr}}
+.suite-slims{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;text-align:left}
+@media(max-width:760px){.suite-slims{grid-template-columns:1fr}}
+.stat{font-family:var(--serif);font-size:2.9rem;color:var(--gold);line-height:1}
+.stat-lbl{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--body);margin-top:6px}
+
+/* ---------- SUITES ---------- */
+.suites{background:linear-gradient(180deg,rgba(12,32,50,.0),rgba(10,27,44,.55))}
+.suite-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+@media(max-width:900px){.suite-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.suite-grid{grid-template-columns:1fr}}
+.suite-card{background:rgba(16,38,58,.5);border:1px solid rgba(160,190,215,.12);transition:transform .5s ease,border-color .5s ease}
+.suite-card:hover{transform:translateY(-6px);border-color:var(--line)}
+.suite-media{position:relative;aspect-ratio:4/3;overflow:hidden}
+.suite-media video,.suite-media .ph{width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#12304a,#0d2539);position:relative}
+.ph svg{opacity:.85}
+.ph-tag{position:absolute;top:14px;left:14px;background:rgba(7,17,28,.72);border:1px solid var(--line);color:var(--gold);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;padding:6px 12px}
+.suite-body{padding:26px 26px 30px}
+.suite-body h3{font-size:1.45rem;margin-bottom:8px}
+.suite-price{font-family:var(--serif);color:var(--gold);font-size:.95rem;letter-spacing:.06em;margin-bottom:14px}
+.suite-body p{font-size:.92rem;margin-bottom:18px}
+.suite-meta{display:flex;gap:18px;font-size:.76rem;letter-spacing:.1em;color:#cdd9e5;text-transform:uppercase}
+
+/* ---------- SPA & WELLNESS ---------- */
+.spa{background:linear-gradient(180deg,rgba(10,27,44,.55),rgba(9,22,38,.0))}
+.spa-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:820px){.spa-grid{grid-template-columns:1fr}}
+.spa-list{list-style:none;margin-top:26px;display:grid;gap:14px}
+.spa-list li{padding-left:34px;position:relative;border-bottom:1px solid rgba(160,190,215,.1);padding-bottom:14px}
+.spa-list li::before{content:"◆";position:absolute;left:0;top:0;color:var(--gold);font-size:.82rem}
+.spa-list b{color:var(--light);font-weight:500}
+
+/* ---------- EXPERIENCES ---------- */
+.exp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+@media(max-width:900px){.exp-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.exp-cards{grid-template-columns:1fr}}
+.exp-card{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:2px}
+.exp-card video,.exp-card .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.exp-card:hover video,.exp-card:hover .ph{transform:scale(1.06)}
+.exp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,34,.15) 0%,rgba(8,20,34,.25) 45%,rgba(6,16,27,.92) 100%)}
+.exp-body{position:absolute;left:0;right:0;bottom:0;padding:26px;z-index:2}
+.exp-body h3{font-size:1.5rem;margin-bottom:6px}
+.exp-body p{font-size:.86rem;color:#cdd9e5;margin-bottom:14px}
+.exp-more{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+/* ---------- DINING ---------- */
+.dining-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:820px){.dining-grid{grid-template-columns:1fr}}
+.dining-media{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:2px}
+.dining-media video,.dining-media .ph{width:100%;height:100%;object-fit:cover}
+.dining-menu{display:grid;gap:16px;margin-top:26px}
+.dining-item{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid rgba(160,190,215,.12);padding-bottom:12px}
+.dining-item span{font-family:var(--serif);color:var(--light);font-size:1.12rem}
+.dining-item i{flex:1;border-bottom:1px dotted rgba(231,196,125,.35);height:.9em}
+.dining-item em{font-family:var(--serif);color:var(--gold);font-style:normal}
+
+/* ---------- TESTIMONIALS ---------- */
+.testi{background:linear-gradient(180deg,rgba(9,22,38,0),rgba(13,34,52,.5))}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}}
+.testi-card{background:rgba(16,38,58,.45);border:1px solid rgba(160,190,215,.12);padding:36px 32px;position:relative}
+.testi-card::before{content:"“";font-family:var(--serif);font-size:4rem;color:var(--gold);line-height:.4;display:block;margin-bottom:26px;opacity:.7}
+.testi-card p{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:#e9eff5;line-height:1.55;margin-bottom:26px}
+.testi-card cite{font-style:normal;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.testi-card .role{display:block;color:var(--body);font-size:.74rem;letter-spacing:.08em;margin-top:4px}
+
+/* ---------- BOOK CTA ---------- */
+.book{text-align:center;background:
+  linear-gradient(160deg,rgba(10,32,48,.85),rgba(8,20,34,.9)),
+  url('') center/cover}
+.book h2{font-size:clamp(2.2rem,5vw,3.6rem)}
+.book p{max-width:560px;margin:0 auto 38px}
+.book .btn-row{justify-content:center}
+.contact-line{margin-top:44px;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:#cdd9e5}
+.contact-line a{color:var(--gold)}
+
+/* ---------- FOOTER ---------- */
+footer{background:linear-gradient(180deg,rgba(7,18,31,.6),#060f1a);border-top:1px solid var(--line);padding:70px 0 42px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:52px}
+@media(max-width:820px){.foot-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:560px){.foot-grid{grid-template-columns:1fr;gap:34px}}
+.foot-grid h4{font-family:var(--serif);color:var(--light);font-weight:400;font-size:1.05rem;letter-spacing:.12em;margin-bottom:18px;text-transform:uppercase}
+.foot-grid ul{list-style:none;display:grid;gap:10px}
+.foot-grid a,.foot-grid li{color:var(--body);font-size:.88rem}
+.foot-grid a:hover{color:var(--gold)}
+.foot-brand{font-family:var(--serif);color:var(--light);font-size:1.4rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.foot-brand span{color:var(--gold)}
+.foot-bottom{border-top:1px solid rgba(160,190,215,.1);padding-top:26px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.76rem;color:#7f90a3;letter-spacing:.06em}
+.social{display:flex;gap:16px}
+.social a{color:var(--body);font-size:.84rem;transition:color .3s}
+.social a:hover{color:var(--gold)}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-flex">
+    <a class="brand" href="#top">AZUL<span>RESERVA</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#retreat">Retreat</a></li>
+      <li><a href="#suites">Suites</a></li>
+      <li><a href="#spa">Spa</a></li>
+      <li><a href="#experiences">Experiences</a></li>
+      <li><a href="#dining">Dining</a></li>
+      <li><a href="#book" class="nav-cta">Reserve</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" aria-label="Welcome">
+  <video class="hero-video" autoplay loop muted playsinline poster="resort_7060.mp4">
+    <source src="resort_7060.mp4" type="video/mp4">
+  </video>
+  <div class="hero-scrim"></div>
+  <div class="hero-inner">
+    <div class="crown">
+      <svg width="64" height="40" viewBox="0 0 64 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M4 40V18c8 4 12 2 16 0V36H4Z" fill="#E7C47D"/>
+        <path d="M24 40V6c6 6 10 6 16 0v34H24Z" fill="#E7C47D"/>
+        <path d="M44 40V14c8 2 12 4 16 0v26H44Z" fill="#E7C47D" opacity=".75"/>
+        <path d="M32 0c2 4-2 4 0 8 2-4-2-4 0-8Z" fill="#F2DCA9"/>
+      </svg>
+    </div>
+    <div class="monogram">A · Z · U · L &nbsp;R · E · S · E · R · V · A</div>
+    <h1>Azul Reserva</h1>
+    <p class="hero-sub">A private tropical sanctuary where sea, spirit and slow mornings meet.</p>
+    <p class="hero-note">Emerald Coast · Wellness Resort · Est. 1987</p>
+    <div class="btn-row">
+      <a class="btn btn-solid" href="#book">Reserve Your Stay</a>
+      <a class="btn" href="#suites">Explore Suites</a>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<span class="line"></span></div>
+</section>
+
+<!-- INTRO / RETREAT -->
+<section id="retreat">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">The Retreat</div>
+      <h2>A hidden crescent on the <em class="gold">emerald coast</em></h2>
+      <p class="lead">Sheltered by ancient palms and lapped by a turquoise sea, Azul Reserva is a place drawn in slow strokes. Morning yoga on the cliff, salt air through open shutters, and evenings that fall golden over the bay. Here, the days are long and the reasons to hurry are none.</p>
+    </div>
+    <div class="det">
+      <div class="reveal">
+        <div class="stat">24</div>
+        <div class="stat-lbl">Private Suites & Villas</div>
+        <p style="margin-top:18px;font-size:.92rem">Woven into the hillside so every keyhole of the coast stays yours alone, our accommodations honour the land they rest upon.</p>
+      </div>
+      <div class="reveal d1">
+        <div class="stat">12</div>
+        <div class="stat-lbl">Acres of Untouched Coast</div>
+        <p style="margin-top:18px;font-size:.92rem">Tidal pools, white-sand inlets and jungle trails — a nature preserve first, a resort second, curated by a resident ecologist.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCOMMODATION -->
+<section class="suites" id="suites">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Accommodation</div>
+      <h2>Suites of quiet grandeur</h2>
+      <p class="lead">Hand-finished timber, native stone and linen the colour of sea-foam. Every suite opens to the horizon and to the sound of the tide.</p>
+    </div>
+    <div class="suite-grid">
+      <article class="suite-card reveal">
+        <div class="suite-media">
+          <video muted loop playsinline poster="resort_49333.mp4">
+            <source src="resort_49333.mp4" type="video/mp4">
+          </video>
+          <span class="ph-tag">Iconic</span>
+        </div>
+        <div class="suite-body">
+          <h3>Laguna Villa</h3>
+          <div class="suite-price">from $1,150 / night</div>
+          <p>An infinity-edge plunge pool that meets the calm lagoon, a daybed grotto carved into the sea-wall, and floor-to-ceiling shutters that fold the horizon straight into the room.</p>
+          <div class="suite-meta"><span>140 m²</span><span>2 Guests</span><span>Pool</span></div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal d1">
+        <div class="suite-media">
+          <div class="ph">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M10 88 20 40h80l10 48H10Z" fill="#1a3c57"/>
+              <path d="M26 42 14 40 20 12h6V42Z" fill="#12304a"/>
+              <g fill="#1d6e77"><circle cx="70" cy="66" r="8"/><circle cx="90" cy="70" r="10"/></g>
+              <path d="M20 40 44 10h26l18 30" stroke="#E7C47D" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>
+              <path d="M26 44h68" stroke="#2a4a66" stroke-width="2"/>
+            </svg>
+            <span class="ph-tag">Cliffside</span>
+          </div>
+        </div>
+        <div class="suite-body">
+          <h3>Palma Cliff House</h3>
+          <div class="suite-price">from $985 / night</div>
+          <p>Suspended above the surf on stilts of native ironwood, with an outdoor rain-shower terrace and a private path down to a cove no one else will find.</p>
+          <div class="suite-meta"><span>120 m²</span><span>2 Guests</span><span>Rain Shower</span></div>
+        </div>
+      </article>
+
+      <article class="suite-card reveal d2">
+        <div class="suite-media">
+          <div class="ph">
+            <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="10" y="22" width="100" height="56" rx="3" fill="#1a3c57"/>
+              <path d="M70 22h24l14 18v38H70V22Z" fill="#12304a"/>
+              <g fill="#1d6e77"><circle cx="62" cy="64" r="7"/><circle cx="78" cy="66" r="9"/></g>
+              <path d="M18 22 42 6l20 16" stroke="#E7C47D" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>
+              <rect x="10" y="22" width="100" height="56" rx="3" fill="none" stroke="#2a4a66" stroke-width="2"/>
+            </svg>
+            <span class="ph-tag">Garden View</span>
+          </div>
+        </div>
+        <div class="suite-body">
+          <h3>Palma Garden Room</h3>
+          <div class="suite-price">from $640 / night</div>
+          <p>Set within a kitchen garden of frangipani and citrus, this light-filled room opens onto a private courtyard with an outdoor soaking tub under the palms.</p>
+          <div class="suite-meta"><span>75 m²</span><span>2 Guests</span><span>Garden Tub</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SPA & WELLNESS -->
+<section class="spa" id="spa">
+  <div class="wrap">
+    <div class="spa-grid">
+      <div class="reveal">
+        <div class="eyebrow">Spa & Wellness</div>
+        <h2>The practice of doing nothing, well</h2>
+        <p class="lead">Our wellness house floats on a still-water inlet. Therapists blend local botanicals into rituals drawn from four generations of coastal healing.</p>
+        <ul class="spa-list">
+          <li><b>Salt & Fire Ritual</b> — 90 min guided ocean-salt body ritual.</li>
+          <li><b>Cliffside Yoga & Breathwork</b> — sunrise sessions over the bay, daily.</li>
+          <li><b>Thermal Pools & Sauna</b> — volcanic stone, wood-fired, sea-cooled plunge.</li>
+          <li><b>Holistic Consultations</b> — one-on-one wellness roadmaps.</li>
+        </ul>
+      </div>
+      <div class="reveal d1">
+        <div class="suite-media" style="aspect-ratio:4/5">
+          <video muted loop playsinline poster="resort_47286.mp4">
+            <source src="resort_47286.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Experiences</div>
+      <h2>Days shaped by tide and taste</h2>
+      <p class="lead">From a dawn reef walk to a moonlit dinner on the sand, our concierge designs a calendar around your rhythm — or none at all.</p>
+    </div>
+    <div class="exp-cards">
+      <article class="exp-card reveal">
+        <div class="ph"><svg width="130" height="100" viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0 70c24-14 44-16 66 0s46 12 64 0v30H0V70Z" fill="#12304a"/><ellipse cx="44" cy="52" rx="26" ry="8" fill="none" stroke="#1d6e77" stroke-width="2"/><path d="M18 52v-8M70 52v-8M44 60v14" stroke="#E7C47D" stroke-width="2" stroke-linecap="round"/><path d="M86 44h20M86 44l-4-8M86 44l-4 8" stroke="#E7C47D" stroke-width="2" stroke-linecap="round"/><circle cx="110" cy="30" r="9" fill="#E7C47D"/></svg></div>
+        <div class="exp-body">
+          <h3>Reef & Mangrove Sail</h3>
+          <p>Private gaff-rigged boat to untouched keys, guided snorkelling over living reef.</p>
+          <span class="exp-more">Discover →</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal d1">
+        <div class="ph"><svg width="130" height="100" viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><g fill="#E7C47D"><circle cx="30" cy="34" r="9"/><circle cx="58" cy="26" r="7"/><circle cx="46" cy="48" r="7"/><circle cx="76" cy="44" r="9"/><circle cx="100" cy="34" r="6"/><circle cx="88" cy="60" r="6"/><circle cx="116" cy="58" r="7"/></g><path d="M6 88c18-12 30-10 46 0s30 0 42-6l30-4" stroke="#1d6e77" stroke-width="3" stroke-linecap="round"/><path d="M30 34c4 3 4 5 0 8M58 26c4 3 4 4 0 7" stroke="#0B1D32" stroke-width="2"/></svg></div>
+        <div class="exp-body">
+          <h3>Hike the Canopy Trail</h3>
+          <p>Botanic canopy walk with our resident ecologist through primary rainforest.</p>
+          <span class="exp-more">Discover →</span>
+        </div>
+      </article>
+
+      <article class="exp-card reveal d2">
+        <div class="ph"><svg width="130" height="100" viewBox="0 0 130 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="65" cy="52" r="36" fill="none" stroke="#E7C47D" stroke-width="2"/><path d="M65 22v60M41 52h48M48 32c10 10 24 18 34 0M82 32c-10 10-24 18-34 0" stroke="#E7C47D" stroke-width="2" stroke-linecap="round"/><circle cx="65" cy="52" r="6" fill="#E7C47D"/><path d="M20 22h28M20 22l10-7M20 22l10 5" stroke="#f2dca9" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="exp-body">
+          <h3>Private Beach Dinners</h3>
+          <p>A table set by lamplight on the sand, served by our chef and sous, to the tide.</p>
+          <span class="exp-more">Discover →</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DINING -->
+<section class="dining" id="dining" style="background:linear-gradient(180deg,rgba(10,27,44,.0),rgba(13,34,52,.45))">
+  <div class="wrap">
+    <div class="dining-grid">
+      <div class="dining-media reveal">
+        <video muted loop playsinline poster="resort_47286.mp4">
+          <source src="resort_47286.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="reveal d1">
+        <div class="eyebrow">Dining</div>
+        <h2>From the sea, the soil, the moment</h2>
+        <p class="lead">Our open kitchen turns the day's catch and the garden's harvest into tasting menus that change with the tide. Dining is barefoot, unhurried and unmistakably coastal.</p>
+        <div class="dining-menu">
+          <div class="dining-item"><span>Grilled Local Snapper, Citrus & Sea Salt</span><i></i><em>$48</em></div>
+          <div class="dining-item"><span>Charred Garden Heirloom Platter</span><i></i><em>$22</em></div>
+          <div class="dining-item"><span>Jungle-Cured Pork, Pineapple Mole</span><i></i><em>$39</em></div>
+          <div class="dining-item"><span>Cold-Coconut & Mango Dessert</span><i></i><em>$16</em></div>
+        </div>
+        <p style="margin-top:26px;font-size:.84rem;color:#cdd9e5;letter-spacing:.06em">Vegan, plant-forward and gluten-free menus available · Sommelier pairings nightly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Guest Words</div>
+      <h2>Leaving is the hardest part</h2>
+    </div>
+    <div class="testi-grid">
+      <article class="testi-card reveal">
+        <p>We came for three days and stayed for nine. The sunrise yoga felt like a ceremony, and the cliff house made us forget the outside world existed at all.</p>
+        <cite>Mara & Daniel</cite>
+        <span class="role">Honeymoon · July</span>
+      </article>
+      <article class="testi-card reveal d1">
+        <p>The spa ritual was quietly profound — the calmest I have felt in years. Everything seems designed for stillness here, down to the pacing of the light.</p>
+        <cite>Eleanor V.</cite>
+        <span class="role">Wellness Retreat · March</span>
+      </article>
+      <article class="testi-card reveal d2">
+        <p>Our dinner on the beach is the single best meal of our lives. Azul Reserva feels less like a resort and more like being welcomed into someone’s life.</p>
+        <cite>Tomás R.</cite>
+        <span class="role">Anniversary · September</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow" style="justify-content:center">Begin</div>
+      <h2>Your sea is waiting</h2>
+      <p>Reserve direct for the lowest rate, complimentary airport transfers and a welcome tasting at the cliff bar. Our reservations team replies within the hour, sunrise to sunset.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="mailto:stay@azulreserva.example">Book Your Stay</a>
+        <a class="btn" href="tel:+15550123987">Call Reservations</a>
+      </div>
+      <div class="contact-line">Stay · <a href="mailto:stay@azulreserva.example">stay@azulreserva.example</a> &nbsp;·&nbsp; +1 555 012 3987</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">AZUL<span>RESERVA</span></div>
+        <p style="font-size:.9rem;max-width:300px">A private tropical wellness retreat on the emerald coast. Since 1987, we have kept one wild crescent of shore gentle, slow and entirely yours.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#retreat">The Retreat</a></li>
+          <li><a href="#suites">Suites</a></li>
+          <li><a href="#spa">Spa & Wellness</a></li>
+          <li><a href="#dining">Dining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Plan</h4>
+        <ul>
+          <li><a href="#experiences">Experiences</a></li>
+          <li><a href="#book">Reservations</a></li>
+          <li><a href="#">Getting Here</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li>Emerald Coast, 24000</li>
+          <li><a href="tel:+15550123987">+1 555 012 3987</a></li>
+          <li><a href="mailto:stay@azulreserva.example">stay@azulreserva.example</a></li>
+        </ul>
+        <div class="social" style="margin-top:18px">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Pinterest">Pinterest</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Azul Reserva. Crafted slowly, like all good things.</span>
+      <span>Privacy · Sustainability · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Nav scroll state
+  var nav=document.getElementById('nav');
+  var toggle=document.getElementById('navToggle');
+  var links=document.getElementById('navLinks');
+  function onScroll(){ if(window.scrollY>30){nav.classList.add('scrolled')}else{nav.classList.remove('scrolled')} }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  toggle.addEventListener('click',function(e){e.stopPropagation();var open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false');});
+  links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');toggle.setAttribute('aria-expanded','false');});});
+
+  // Scroll reveal
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target);} });
+  },{threshold:.14,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+  // Gentle hover play for supplemental media (muted, lazy, non-invasive)
+  document.querySelectorAll('video[muted]').forEach(function(v){
+    if(v.dataset.bound)return; v.dataset.bound='1';
+    var p=function(){ try{ v.play().then(function(){v._play=1;}).catch(function(){}); }catch(e){} };
+    var m=function(){ if(!v._play)return; v.pause(); };
+    var sec=v.closest('.suite-card,.suite-media,.exp-card,.dining-media')||v.parentElement;
+    sec.addEventListener('mouseenter',p);sec.addEventListener('mouseleave',m);
+  });
+
+  // Hero video full autoplay (no hover gate)
+  var hero=document.querySelector('.hero-video');
+  if(hero){ try{ hero.play().catch(function(){}); }catch(e){} }
+})();
+</script>
+</body>
+</html>
